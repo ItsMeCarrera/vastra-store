@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+
+:root {
+    --primary-text-color:#232e35;
+    --second-text-color:#656d72;
+
+    --border-color:#f1f1f1;
+    --line-color:#d9d9d9;
+
+    --primary-background-color:#fff;
+    --second-background-color:#f8f8f8;
+    ---third-background-color:#f5f3fe;
+
+    --primary-icon-color:#7e74f1;
+    --primary-icon-color-hover:#5d51e8;
+    
+    --section-padding: 6rem 0;
+    --item-border-radius: 0.7rem;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    background-color: var(---third-background-color);
+}
+
+.card {
+    width: 400px;
+    margin: 4.6rem auto 0;
+    background-color: white;
+    filter: drop-shadow(2px 2px 10px #dadada);
+    color: #444;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.card .card-header {
+    position: relative;
+    height: 3rem;
+}
+
+.card .card-header .profile-img {
+    width: 6rem;
+    height: 6rem;
+    border-radius: 1000px;
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 6px solid #fff;
+    filter: drop-shadow(2px 2px 10px #dadada);
+
+}
+
+.card .card-body {
+    padding:  0.6rem 2.5rem;
+}
+
+.card .card-body .send-email {
+    font-size: 2rem ;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0.6rem 0 0;
+ 
+}
+
+.card .card-body .email {
+    font-size: 0.8rem;
+    color: var(--primary-icon-color-hover);
+    margin: 0.3rem 0 0;
+
+}
+
+.card .card-body .username {
+    font-weight: 500;
+    margin: 0.6rem 0 0;
+}
+
+.card .card-body .desc {
+    line-height: 1.5rem;
+}
+
+.btn-category {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    width: 100%;
+    padding: 0.75rem 1.3rem;
+    background-color: var(--primary-icon-color);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.btn-category i {
+    color: white;
+}
+
+.btn-category:hover {
+    background: var(--primary-icon-color-hover);transition: 0.2s ease-in-out;
+}
+
+.pre-title {
+    text-transform: uppercase;
+    letter-spacing: 0.5rem ;/* Ini adalah jarang antar huruf/karakter di "My Name Is"*/
+    color: var(--second-text-color);
+    position: relative;
+    padding-left: 2.5rem;
+    width: fit-content;
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.pre-title::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--line-color);
+    position: absolute;
+    display: block;
+    left: 0;
+    top: 50%;
+}
+
+.card-footer .pre-title {
+     margin: 1rem auto;
+}
+
+@media screen and (max-width: 575px) {
+    .card {
+        width: 96%;
+    }
+
+    .card .card-body {
+        padding: 0.6rem 0.9rem;
+    }
+}

@@ -1,0 +1,362 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary-text-color:#232e35;
+    --second-text-color:#656d72;
+
+    --border-color:#f1f1f1;
+    --line-color:#d9d9d9;
+
+    --primary-background-color:#fff;
+    --second-background-color:#f8f8f8;
+    ---third-background-color:#f5f3fe;
+
+    --primary-icon-color:#7e74f1;
+    --primary-icon-color-hover:#5d51e8;
+    
+    --section-padding: 6rem 0;
+    --item-border-radius: 0.7rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, strong {
+    color: var(--primary-text-color);
+}
+
+p {
+    font-size: 1rem; 
+    line-height: 1.9rem;
+    font-weight: 500;
+}
+
+p, span, label, input, textarea, li {
+    color: var(--second-text-color);
+}
+
+a {
+    text-decoration: none;
+}
+
+.main-container {
+    width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* Tittles */
+.section-title {
+    margin: 1rem 0 4rem;
+    font-size: 2rem;
+}
+.pre-title {
+    text-transform: uppercase;
+    letter-spacing: 0.5rem ;/* Ini adalah jarang antar huruf/karakter di "My Name Is"*/
+    color: var(--second-text-color);
+    position: relative;
+    padding-left: 40px;
+    width: fit-content;
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.pre-title::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--line-color);
+    position: absolute;
+    display: block;
+    left: 0;
+    top: 50%;
+}
+
+/* Layout */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* itu untuk responsif, saat di bagian samping amsih ada ruang dia akan mengisi ruang tersebut, tapi saat resolusi mengecil smpai minimal di 250px dia akan turun ke bawah  */
+    gap: 3rem;
+}
+
+
+/* Logo and Nav Menu */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 0;
+    background-color: var(--primary-background-color);
+}
+
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 3rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+.logo a {
+    color: var(--primary-text-color);
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li a {
+    color: var(--primary-text-color);
+    font-weight: 500;
+}
+
+/* Burger MEnu */
+.burger div {
+    width: 25px;
+    height: 2px;
+    background-color: #000;
+    margin: 7px;
+    transition: all 0.3s;
+    z-index: 99;
+}
+
+.burger {
+    display: none;
+    z-index: 99;
+    position: fixed;
+    top: 33px;
+    right: 35px;
+}
+
+/* Product Card */
+
+#products {
+    padding: var(--section-padding);
+    background-color: var(--second-background-color);
+}
+
+.product .pre-title {
+    margin: 0 auto;
+}
+
+.product .section-title {
+    text-align: center;
+}
+
+.product-card {
+    position: relative;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    box-shadow: 1px 1px 6px #dfdfdf69;
+    background-color: var(--primary-background-color);
+}
+
+.product-cover {
+    overflow: hidden;
+}
+
+.product-cover img {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+}
+
+.product-card:hover img {
+    transform: scale(1.04);
+    transition: 0.2s ease-in-out;
+}
+
+.product-card .product-info h3 {
+    font-size: 1.2rem;
+    margin: 0.3rem 0.3rem;
+}
+
+.product-card .product-info h5 {
+    font-weight: 500;
+    font-size: 1rem;
+    margin-left: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.product-card .product-btn {
+    padding: 0.4rem;
+    color: #fff;
+    font-size: 0.7rem;
+    background-color: var(--primary-icon-color);
+    transition: opacity 0.5s;
+    text-align: center;
+    
+}
+
+.product-card:hover .product-btn  {
+    background-color: var(--primary-icon-color-hover);
+}
+
+/* Footer */
+
+footer {
+    padding: 4rem 0;
+    background: var(--primary-background-color);
+    text-align: center;
+}
+
+.footer-icon {
+    margin-bottom: 1rem;
+}
+
+.footer-icon a {
+    margin: 0 0.5rem;
+    font-size: 25px;
+}
+
+footer  span {
+    color: var(--primary-icon-color);    
+}
+    
+.footer-icon i {
+    color: #3e3f40;
+}
+
+.footer-icon i:hover {
+    color: #000;
+}
+
+
+/* Media Query */
+@media screen and (max-width:1300px) {
+    .main-container {
+    width: 90%;
+    }
+
+    .product-card .product-btn {
+       background-color: var(--primary-icon-color-hover);
+    }
+}
+
+@media screen and (max-width: 1080px) {
+
+    p { /* Jadi saat resolusi layar dibawah 1000px maka seluruh tag <p> atau paragraf akan mengecil menjadi 0.9rem*/
+
+        font-size: 0.9rem;
+        list-style: 1.8rem;
+    }
+
+    .grid-3 {
+        gap: 1rem;
+    }
+
+}
+
+@media screen and (max-width: 825px) {
+    /* Burger Menu */
+    .burger {
+        display: block;
+        cursor: pointer;
+        position: absolute;
+    }
+
+    .toggle-burger .line-1 {
+        transform: rotate(-45deg) translate(-5px, 7px);
+    }
+
+    .toggle-burger .line-2 {
+        opacity: 0;
+    }
+
+    .toggle-burger .line-3 {
+        transform: rotate(45deg) translate(-5px, -7px);
+    }
+
+    /* Navigation */
+    nav {
+        position: fixed;
+        width: 50%;
+        right: 0;
+        top: 0;
+        height: 100vh;
+        flex-direction: column;
+        background: var(--primary-background-color);
+        border-left: 1px solid var(--border-color);
+        z-index: 9;
+        transform: translateX(100%);
+        transition: 0.2s ease-in-out;
+    }
+
+    .nav .logo {
+        position: relative;
+        z-index: 90;
+    }
+
+    nav ul {
+        height: 100vh;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .nav-active {
+        transform: translateX(0);
+    }
+
+    :root {
+        --section-padding: 4rem 0;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+        margin: 0.6rem 0 2.5rem;
+    }
+
+    .pre-title {
+        font-size: 0.8rem;
+    }
+
+    /* Footer Section */
+    footer {
+        padding: 2rem 0;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .section-title {
+        font-size: 1.3rem;
+    }
+
+    .pre-title {
+        font-size: 0.7rem;
+    }
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

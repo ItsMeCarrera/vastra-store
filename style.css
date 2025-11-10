@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+
+:root {
+    --primary-text-color:#232e35;
+    --second-text-color:#656d72;
+
+    --border-color:#f1f1f1;
+    --line-color:#d9d9d9;
+
+    --primary-background-color:#fff;
+    --second-background-color:#f8f8f8;
+    ---third-background-color:#f5f3fe;
+
+    --primary-icon-color:#7e74f1;
+    --primary-icon-color-hover:#5d51e8;
+    
+    --section-padding: 6rem 0;
+    --item-border-radius: 0.7rem;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, strong {
+    color: var(--primary-text-color);
+}
+
+p {
+    font-size: 1rem; 
+    line-height: 1.9rem;
+    font-weight: 500;
+}
+
+p, span, label, input, textarea, li {
+    color: var(--second-text-color);
+}
+
+a {
+    text-decoration: none;
+}
+
+.main-container {
+    width: 1200px;
+    margin: 0 auto;
+}
+
+@media screen and (max-width:1200px) {
+    .main-container {
+    width: 90%;
+    }
+}
+
+
+/* Tittles */
+.section-title {
+    margin: 1rem 0 4rem;
+    font-size: 2rem;
+}
+.pre-title {
+    text-transform: uppercase;
+    letter-spacing: 0.5rem ;/* Ini adalah jarang antar huruf/karakter di "My Name Is"*/
+    color: var(--second-text-color);
+    position: relative;
+    padding-left: 40px;
+    width: fit-content;
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.pre-title::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--line-color);
+    position: absolute;
+    display: block;
+    left: 0;
+    top: 50%;
+}
+
+/* Layout */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* ini untuk responsif bagian posisi , saat di bagian samping masih ada ruang dia akan mengisi ruang tersebut, tapi saat resolusi mengecil smpai minimal di 250px dia akan turun ke bawah  */
+    gap: 3rem;
+}
+
+
+/* Logo and Nav Menu */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 0;
+}
+
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 3rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+.logo a {
+    color: var(--primary-text-color);
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li a {
+    color: var(--primary-text-color);
+    font-weight: 500;
+}
+
+/* Burger MEnu */
+.burger div {
+    width: 25px;
+    height: 2px;
+    background-color: #000;
+    margin: 7px;
+    transition: all 0.3s;
+    z-index: 99;
+}
+
+.burger {
+    display: none;
+    z-index: 99;
+    position: fixed;
+    top: 33px;
+    right: 35px;
+}
+
+/* banner Section */
+
+#banner {
+    height: 720px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    /* Fr = Fraction, jadi kalau dibuat 1fr 1fr akan dibagi menjadi 2 komlom yg sama besarnya dan jika ditambah 1fr lagi dia akan menjadi 3 kolom dan seterusnya*/
+    align-items: center;
+}
+
+.banner-name {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0.5rem 0 1rem;
+}
+
+.banner-name span {
+    color: var(--primary-icon-color);
+}
+
+.banner-right img {
+    width: 90%;
+}
+
+.banner-right {
+    display: flex;
+    justify-content: center;
+    filter: drop-shadow(1px 3px 6px #99999996);
+}
+
+/* About */
+#abouts {
+    background-color: var(--second-background-color);
+    padding: var(--section-padding);
+}
+
+.abouts .pre-title {
+    margin: 0 auto;
+}
+
+
+.abouts {
+    padding: 3rem 2rem;
+    text-align: center;
+    background: var(--primary-background-color);
+    border-radius: var(--item-border-radius);
+    filter: drop-shadow(2px 2px 4px #f0f0f0);
+}
+
+.about h4 {
+    margin: 1.5rem 0;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.about span {
+    font-weight: 700;
+}
+
+/* Category */
+#categorys {
+    padding: var(--section-padding);    
+}
+
+.categorys .pre-title {
+    margin: 0 auto;
+}
+
+.categorys .section-title {
+    text-align: center;
+}
+
+.category {
+    border: 1px solid var(--border-color); 
+}
+
+.category-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.category-info {
+    padding: 1rem 1rem;
+    justify-content: center;
+}
+
+.category-info h3 {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.btn-category {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    width: 100%;
+    padding: 0.75rem 1.3rem;
+    background-color: var(--primary-icon-color);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.btn-category i {
+    color: white;
+}
+
+.btn-category:hover {
+    background: var(--primary-icon-color-hover);transition: 0.2s ease-in-out;
+}
+
+/* Contact  Section */
+#contact {
+    padding: var(--section-padding);
+}
+
+.contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+}
+
+.contact-form div {
+    margin-bottom: 1.4rem;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 0.75rem 1.3rem;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--second-background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    resize: none;
+    filter: drop-shadow(1.5px 1.5px 2px #f0f0f0);
+}
+
+.contact-form input::placeholder, .contact-form textarea::placeholder {
+    color: #9d9fa1;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border: 1px solid #7d7d7d;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.75rem 1.3rem;
+    background-color: var(--primary-icon-color);
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.btn-submit:hover {
+    background: var(--primary-icon-color-hover);
+}
+
+.contact-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.contact-item-icon {
+    background: var(---third-background-color);
+    width: 53px;
+    height: 53px;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-item-icon i {
+    color: var(--primary-icon-color);
+}
+
+.contact-item-detail h4 {
+    margin-bottom: 0.6rem;
+}
+
+/* Footer */
+footer {
+    padding: 4rem 0;
+    background: var(--second-background-color);
+    text-align: center;
+}
+
+.footer-icon {
+    margin-bottom: 1rem;
+}
+
+.footer-icon a {
+    margin: 0 0.5rem;
+    font-size: 25px;
+}
+
+footer  span {
+    color: var(--primary-icon-color);    
+}
+    
+.footer-icon i {
+    color: #3e3f40;
+}
+
+.footer-icon i:hover {
+    color: #000;
+}
+
+
+
+
+
+
+
+
+
